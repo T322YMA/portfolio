@@ -467,6 +467,43 @@
     }
 
 
+    .contact-button {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: inline-grid;
+      place-items: center;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+    .contact-button:hover, .contact-button:focus-visible { background: #f2f2f2; color: #252525; }
+    .contact-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .contact-tip {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #282932;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      white-space: nowrap;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .contact-tip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: calc(50% - 5px);
+      border: 5px solid transparent;
+      border-top-color: #282932;
+    }
+    .contact-button:is(:hover, :focus-visible, .copied) .contact-tip { visibility: visible; }
   </style>
 </head>
 <body>
@@ -476,7 +513,17 @@
   <section class="hero" id="hero">
     <div class="hero__left">
       <h1 class="section-title fade-up" style="--delay: 0">Portfolio</h1>
-      <p class="hero__intro fade-up" style="--delay: 1">Ma Jing Ming<br><a href="tel:19801136831" style="color: inherit">19801136831</a></p>
+      <p class="hero__intro fade-up" style="--delay: 1">Ma Jing Ming</p>
+      <div class="contact-actions">
+        <button type="button" class="contact-button" data-copy="19801136831" aria-label="复制微信号">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1v3l4-3"/><path d="M12 10h8a2 2 0 0 1 2 2v8l-4-2h-6a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z"/></svg>
+          <span class="contact-tip" aria-live="polite">复制微信号</span>
+        </button>
+        <button type="button" class="contact-button" data-copy="t322ydesign@gmail.com" aria-label="复制邮箱">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 6 9-6"/></svg>
+          <span class="contact-tip" aria-live="polite">复制邮箱</span>
+        </button>
+      </div>
       <div class="hero__cta fade-up" style="--delay: 2">
         <a href="#projects" class="btn--hero">Project <span class="arrow">&rarr;</span></a>
       </div>
@@ -619,6 +666,25 @@
 
       revealElements.forEach((el) => revealObserver.observe(el));
     })();
+    document.querySelectorAll('.contact-button').forEach(button => {
+      const tip = button.querySelector('.contact-tip');
+      const label = button.getAttribute('aria-label');
+      let resetTimer;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          tip.textContent = '已复制';
+          button.classList.add('copied');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            button.classList.remove('copied');
+            tip.textContent = label;
+          }, 1600);
+        } catch {
+          window.prompt('请手动复制', button.dataset.copy);
+        }
+      });
+    });
   </script>
 </body>
 </html>
