@@ -13,15 +13,15 @@ function resize(next) {
   toolbar.lastElementChild.disabled = step === levels.length - 1;
 }
 for (const [label, mark, action] of [
-  ['缩小', 'M5 9h8', () => resize(step - 1)],
-  ['恢复默认大小', 'M7 7l2-1v7', () => resize(2)],
-  ['放大', 'M5 9h8m-4-4v8', () => resize(step + 1)]
+  ['缩小', 'M7.2 10h5.6', () => resize(step - 1)],
+  ['恢复默认大小', 'M8.7 8l1.8-1v6', () => resize(2)],
+  ['放大', 'M7.2 10h5.6M10 7.2v5.6', () => resize(step + 1)]
 ]) {
   const button = document.createElement('button');
   button.title = label;
   button.setAttribute('aria-label', label);
-  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M14 14l7 7"/><path d="' + mark + '"/></svg>';
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="10" cy="10" r="7.4"/><path d="M15.4 15.4l5.3 5.3"/><path d="' + mark + '"/></svg>';
   button.addEventListener('click', action);
   toolbar.append(button);
 }
-document.body.append(toolbar);
+document.querySelector('.top-bar').append(toolbar);

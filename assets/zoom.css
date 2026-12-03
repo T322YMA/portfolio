@@ -1,7 +1,8 @@
 .image-scroll { overflow-x: auto; }
 .image-scroll .content img { width: var(--image-width, 100%); max-width: var(--image-limit, 900px); }
-.zoom-controls { position: fixed; z-index: 10; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; padding: 4px; background: white; border-radius: 40px; box-shadow: 0 3px 24px #0002; }
-.zoom-controls button { display: grid; place-items: center; width: 42px; height: 38px; border: 0; border-radius: 50%; background: transparent; color: #505050; cursor: pointer; }
+.zoom-controls { margin-left: auto; flex: none; display: flex; padding: 2px; background: white; border-radius: 40px; box-shadow: 0 1px 8px #0001; }
+.zoom-controls button { display: grid; place-items: center; width: 36px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #505050; cursor: pointer; }
 .zoom-controls button:hover { background: #eee; }
 .zoom-controls button:disabled { opacity: .35; cursor: default; }
-.zoom-controls svg { width: 23px; height: 23px; }
+.zoom-controls svg { width: 19px; height: 19px; }
+.header-title { overflow: hidden; text-overflow: ellipsis; }
