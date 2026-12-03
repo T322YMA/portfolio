@@ -1,5 +1,7 @@
 .image-scroll { overflow-x: auto; }
-.image-scroll .content img { width: var(--image-width, 100%); max-width: var(--image-limit, 900px); }
+.image-scroll { overflow-anchor: none; }
+.image-scroll .content { width: var(--gallery-width, auto); max-width: none; }
+.image-scroll .content img { max-width: none; }
 .zoom-controls { margin-left: auto; flex: none; display: flex; padding: 2px; background: white; border-radius: 40px; box-shadow: 0 1px 8px #0001; }
 .zoom-controls button { display: grid; place-items: center; width: 36px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #505050; cursor: pointer; }
 .zoom-controls button:hover { background: #eee; }

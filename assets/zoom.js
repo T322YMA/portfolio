@@ -5,10 +5,27 @@ toolbar.setAttribute('role', 'group');
 toolbar.setAttribute('aria-label', '作品图缩放');
 const levels = [.5, .75, 1, 1.25, 1.5, 2, 3];
 let step = 2;
+const viewport = gallery.parentElement;
+const images = [...gallery.querySelectorAll('img')];
+function layout() {
+  const padding = parseFloat(getComputedStyle(gallery).paddingLeft) * 2;
+  const base = Math.min(900, viewport.clientWidth);
+  gallery.style.setProperty('--gallery-width', (base - padding) * levels[step] + padding + 'px');
+}
+layout();
+window.addEventListener('resize', layout);
 function resize(next) {
+  const x = viewport.clientWidth / 2;
+  const y = (document.querySelector('.top-bar').getBoundingClientRect().bottom + innerHeight) / 2;
+  const anchor = images.find(image => image.getBoundingClientRect().bottom >= y) || images.at(-1);
+  const before = anchor.getBoundingClientRect();
+  const fx = (x - before.left) / before.width;
+  const fy = (y - before.top) / before.height;
   step = next;
-  gallery.style.setProperty('--image-width', levels[step] * 100 + '%');
-  gallery.style.setProperty('--image-limit', levels[step] * 900 + 'px');
+  layout();
+  const after = anchor.getBoundingClientRect();
+  viewport.scrollLeft += after.left + fx * after.width - x;
+  window.scrollBy({ top: after.top + fy * after.height - y, behavior: 'instant' });
   toolbar.firstElementChild.disabled = step === 0;
   toolbar.lastElementChild.disabled = step === levels.length - 1;
 }
